@@ -1,4 +1,6 @@
 import os, time
+from pathlib import Path
+from dotenv import load_dotenv
 from pinecone import Pinecone, ServerlessSpec
 from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -7,6 +9,7 @@ from langchain_pinecone import PineconeVectorStore
 
 INDEX_NAME = "rag-bot"
 
+load_dotenv(Path(__file__).resolve().with_name(".env"))
 pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
 
 if INDEX_NAME not in pc.list_indexes().names():
